@@ -13,33 +13,23 @@ import {
 
 import { CreateCategoryDto } from './dtos/createCategory.dto';
 import { UpdateCategoryDto } from './dtos/updateCategory.dto';
-import { Observable } from 'rxjs';
-import { ClientProxyGameRanking } from '../proxyrmq/client-proxy';
+import { CategoriesService } from './categories.service';
 
 @Controller('categorias')
 export class CategoriesController {
     private logger = new Logger(CategoriesController.name);
-    private clientAdminBackend;
 
-    constructor(private clientProxyGameRanking: ClientProxyGameRanking) {
-        this.clientAdminBackend =
-            this.clientProxyGameRanking.getClientProxyAdminBackendInstance();
-    }
+    constructor(private categoriesService: CategoriesService) {}
 
     @Post()
     @UsePipes(ValidationPipe)
     createCategory(@Body() createCategoryDto: CreateCategoryDto) {
-        // por usar o emit do broker, não há necessidade de usar return na função
-        this.clientAdminBackend.emit('criar-categoria', createCategoryDto);
+        this.categoriesService.createCategory(createCategoryDto);
     }
 
     @Get()
-    findCategories(@Query('idCatedoria') _id: string): Observable<any> {
-        // send espera um retorno o um objeto categoria ou um array<Categorias>
-        return this.clientAdminBackend.send(
-            'consultar-categorias',
-            _id ? _id : '',
-        );
+    async findCategories(@Query('idCatedoria') _id: string) {
+        return await this.categoriesService.findCategories(_id);
     }
     @Put('/:_id')
     @UsePipes(ValidationPipe)
@@ -47,9 +37,6 @@ export class CategoriesController {
         @Param('_id') _id: string,
         @Body() updateCategoryDto: UpdateCategoryDto,
     ) {
-        this.clientAdminBackend.emit('atualizar-categoria', {
-            id: _id,
-            updateCategory: updateCategoryDto,
-        });
+        this.categoriesService.updateCategory(updateCategoryDto, _id);
     }
 }
