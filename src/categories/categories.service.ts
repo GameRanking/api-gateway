@@ -1,6 +1,5 @@
 import { Injectable } from '@nestjs/common';
 import { UpdateCategoryDto } from './dtos/updateCategory.dto';
-import { Observable } from 'rxjs';
 import { CreateCategoryDto } from './dtos/createCategory.dto';
 import { ClientProxyGameRanking } from '../proxyrmq/client-proxy';
 

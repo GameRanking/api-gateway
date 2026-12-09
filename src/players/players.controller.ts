@@ -43,8 +43,8 @@ export class PlayersController {
     }
 
     @Get()
-    findPlayers(@Query('idJogador') _id: string): Observable<any> {
-        return this.playersService.findPlayers(_id);
+    async findPlayers(@Query('idJogador') _id: string) {
+        return await this.playersService.findPlayers(_id);
     }
 
     @Put('/:_id')
@@ -57,7 +57,7 @@ export class PlayersController {
     }
 
     @Delete('/:_id')
-    async deletePlayer(@Param('_id', ValidationParamsPipe) _id: string) {
-        await this.playersService.deletePlayer(_id);
+    deletePlayer(@Param('_id', ValidationParamsPipe) _id: string) {
+        this.playersService.deletePlayer(_id);
     }
 }

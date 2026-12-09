@@ -9,14 +9,16 @@ export class RankingsService {
             this.clientProxyGameRanking.getClientProxyRankingsInstance();
     }
 
-    findRankings(idCategory: string, dateRef: string) {
+    async findRankings(idCategory: string, dateRef: string): Promise<any> {
         if (!idCategory) {
             throw new BadRequestException('o id da categoria é obrigatório');
         }
 
-        return this.clientRankingsBackend.send('consultar-rankings', {
-            idCategory: idCategory,
-            dateRef: dateRef ? dateRef : '',
-        });
+        return await this.clientRankingsBackend
+            .send('consultar-rankings', {
+                idCategory: idCategory,
+                dateRef: dateRef ? dateRef : '',
+            })
+            .toPromise();
     }
 }

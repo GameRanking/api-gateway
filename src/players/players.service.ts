@@ -37,7 +37,7 @@ export class PlayersService {
         }
     }
 
-    async uploadFile(file: File, _id: string) {
+    async uploadFile(file: File, _id: string): Promise<any> {
         // verificar se jogador está cadastrado
         const player = await this.clientAdminBackend.send(
             'consultar-jogadores',
@@ -60,14 +60,15 @@ export class PlayersService {
         });
 
         // retornar o jogador atualizado para o cliente
-        return this.clientAdminBackend.send('consultar-jogadores', _id);
+        return this.clientAdminBackend
+            .send('consultar-jogadores', _id)
+            .toPromise();
     }
 
-    findPlayers(_id: string): Observable<any> {
-        return this.clientAdminBackend.send(
-            'consultar-jogadores',
-            _id ? _id : '',
-        );
+    async findPlayers(_id: string): Promise<any> {
+        return await this.clientAdminBackend
+            .send('consultar-jogadores', _id ? _id : '')
+            .toPromise();
     }
 
     async updatePlayer(updatePlayerDto: UpdatePlayerDto, _id: string) {
@@ -86,7 +87,7 @@ export class PlayersService {
         }
     }
 
-    async deletePlayer(_id: string) {
-        await this.clientAdminBackend.emit('deletar-jogador', { _id });
+    deletePlayer(_id: string) {
+        this.clientAdminBackend.emit('deletar-jogador', { _id });
     }
 }

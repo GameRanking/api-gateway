@@ -6,10 +6,10 @@ export class RankingsController {
     constructor(private rankingsService: RankingsService) {}
 
     @Get()
-    findRankings(
+    async findRankings(
         @Query('idCategoria') idCategory: string,
         @Query('dataRef') dateRef: string,
     ) {
-        return this.rankingsService.findRankings(idCategory, dateRef);
+        return await this.rankingsService.findRankings(idCategory, dateRef);
     }
 }
